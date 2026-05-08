@@ -103,6 +103,21 @@
             margin-top: 2px;
         }
 
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 2px;
+            background: var(--white);
+            transition: 0.3s;
+        }
+
         .nav-links {
             display: flex;
             gap: 40px;
@@ -465,29 +480,62 @@
             body { cursor: auto; }
 
             nav { padding: 20px 30px; }
-            .nav-links { display: none; } /* Basic mobile: hide links for now */
-
-            .hero { padding: 120px 30px 60px; height: auto; min-height: 100vh; }
-            .hero-content { flex-direction: column; align-items: flex-start; gap: 60px; padding: 0; }
-            .hero-brand-stamp { align-self: flex-end; text-align: right; margin-bottom: 0; }
-            .ks-text { font-size: 100px; }
+            .menu-toggle { display: flex; }
             
-            .section { padding: 80px 30px; }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--black);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 50px;
+                transition: 0.5s cubic-bezier(0.77,0.2,0.05,1.0);
+                z-index: 1000;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 24px;
+            }
+
+            .hero { padding: 120px 30px 60px; height: auto; min-height: 100vh; text-align: center; }
+            .hero-content { flex-direction: column; align-items: center; gap: 40px; padding: 0; }
+            .hero-main { text-align: center; }
+            .hero-tag { justify-content: center; }
+            .hero-tag::before { display: none; }
+            
+            .hero-brand-stamp { align-self: center; text-align: center; margin-bottom: 0; }
+            .ks-text { font-size: 120px; }
+            
+            .hero-btns { justify-content: center; width: 100%; }
+            .btn-primary { width: 100%; text-align: center; }
+
+            .section { padding: 80px 24px; }
             .about-grid { grid-template-columns: 1fr; gap: 40px; }
             .visual-container img { width: 100%; }
 
             .products-grid { grid-template-columns: 1fr; gap: 20px; }
             
-            #products { padding-bottom: 150px; }
+            #products { padding-bottom: 100px; }
             
             .contact-section { grid-template-columns: 1fr; gap: 40px; }
             
-            footer { padding: 60px 30px; gap: 40px; }
-            footer > div:first-child { flex-direction: column; align-items: flex-start; gap: 50px; }
-            footer > div:first-child > div:first-child { flex-direction: column; gap: 30px; }
-            footer > div:first-child > div:last-child { text-align: left; align-self: flex-start; }
+            footer { padding: 60px 24px; gap: 40px; }
+            footer > div:first-child { flex-direction: column; align-items: center; gap: 50px; text-align: center; }
+            footer > div:first-child > div:first-child { flex-direction: column; align-items: center; gap: 30px; }
+            .footer-contact-block { align-items: center; text-align: center; }
+            footer > div:first-child > div:last-child { text-align: center; align-self: center; }
             
-            footer > div:last-child { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .whatsapp-link { width: 100% !important; justify-content: center; }
+            
+            footer > div:last-child { flex-direction: column; align-items: center; gap: 20px; text-align: center; }
         }
     </style>
 </head>
@@ -499,7 +547,12 @@
 
     <nav>
         <div class="logo">KS Knit Fabrics<span>Tiruppur, Tamil Nadu</span></div>
-        <ul class="nav-links">
+        <div class="menu-toggle" id="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#products">Products</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -528,9 +581,9 @@
             <div class="about-text reveal">
                 <div class="section-tag">Our Legacy</div>
                 <h2>The Heart of Southern Textiles</h2>
-                <p>KS Knit Fabrics is a premier circular knitting manufacturer rooted in Pollachi, India. We engineer
+                <p>KS Knit Fabrics is a premier circular knitting manufacturer rooted in Tiruppur, Tamil Nadu, India. We engineer
                     high-performance fabrics with uncompromising precision for global garment exporters.</p>
-                <p>With 48 state-of-the-art circular machines, we produce over 150 fabric varieties, delivering
+                <p>With  state-of-the-art circular machines, we produce over 150 fabric varieties, delivering
                     consistent quality to over 300 clients worldwide.</p>
             </div>
             <div class="visual-container reveal">
@@ -807,6 +860,22 @@
                 ring.style.width = '40px';
                 ring.style.height = '40px';
                 ring.style.backgroundColor = 'transparent';
+            });
+        });
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('open');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.classList.remove('open');
             });
         });
     </script>
